@@ -27,8 +27,9 @@ def market_prices():
             url = BASE_URL + "/api/v3/ticker/price?symbol=" + symbol
             data = get_json(url)
             print(symbol, data["price"], "USDT")
-                except Exception as e:
+        except Exception as e:
             print(symbol, "خطأ:", str(e))
+
 def wallet_balance():
     api_key = os.getenv("BINANCE_API_KEY")
     secret = os.getenv("BINANCE_API_SECRET")
@@ -63,8 +64,8 @@ def wallet_balance():
             if free > 0 or locked > 0:
                 print(item["asset"], "متاح:", free, "محجوز:", locked)
 
-    except Exception:
-        print("تعذر قراءة المحفظة. تحقق من إعدادات الاتصال والصلاحيات.")
+    except Exception as e:
+        print("تعذر قراءة المحفظة:", str(e))
 
 if __name__ == "__main__":
     print("Binance Read Only Monitor")
