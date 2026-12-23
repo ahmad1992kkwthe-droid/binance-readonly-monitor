@@ -27,9 +27,8 @@ def market_prices():
             url = BASE_URL + "/api/v3/ticker/price?symbol=" + symbol
             data = get_json(url)
             print(symbol, data["price"], "USDT")
-        except Exception as e:
-            print(symbol, "تعذر جلب السعر")
-
+                except Exception as e:
+            print(symbol, "خطأ:", str(e))
 def wallet_balance():
     api_key = os.getenv("BINANCE_API_KEY")
     secret = os.getenv("BINANCE_API_SECRET")
